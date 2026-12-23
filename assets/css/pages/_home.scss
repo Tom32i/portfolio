@@ -212,9 +212,9 @@ $featured-padding: 16px;
     padding: $featured-padding;
     border-radius: 28px;
 
-    // Gentler than on the small cards: the same angle swings a wide card's corners further.
-    &:hover {
-        transform: rotate(-1deg) translateY(-4px);
+    // Lifted without the small cards' tilt, which doesn't suit a wide card.
+    &.card:hover {
+        transform: translateY(-4px);
     }
 
     video,
@@ -228,11 +228,15 @@ $featured-padding: 16px;
     }
 
     .card-body {
-        flex-direction: row;
-        justify-content: space-between;
-        align-items: baseline;
-        gap: 16px;
-        padding: 0 14px 14px;
+        gap: 8px;
+        padding: 4px 14px 16px;
+    }
+
+    h3 {
+        font-size: 38px;
+        font-weight: 800;
+        letter-spacing: -.03em;
+        line-height: 1.05;
     }
 
     p {
@@ -256,7 +260,12 @@ $featured-padding: 16px;
         }
 
         .card-body {
-            padding: 2px 8px 10px;
+            gap: 5px;
+            padding: 4px 8px 12px;
+        }
+
+        h3 {
+            font-size: 28px;
         }
 
         p {

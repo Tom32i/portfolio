@@ -88,9 +88,11 @@
                                     <span class="badge-new">{{ 'games.new'|trans }}</span>
                                 </div>
                                 <div class="card-body">
-                                    <h3 class="sr-only">{{ game.title }}</h3>
+                                    <div class="game-head">
+                                        <h3>{{ game.title }}</h3>
+                                        <span class="year">{{ game.date|date('Y') }}</span>
+                                    </div>
                                     <p>{{ game.getDescription(locale) }}</p>
-                                    <span class="year">{{ game.date|date('Y') }}</span>
                                 </div>
                             </a>
                         </li>

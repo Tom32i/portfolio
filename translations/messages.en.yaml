@@ -30,7 +30,6 @@ games:
     title: Video games
     intro: Video games, often multiplayer, right in the browser.
     new: New
-    play: Play
 talks:
     title: Talks
     intro: "I've had the pleasure of speaking at all these great events."

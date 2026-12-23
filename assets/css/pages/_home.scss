@@ -186,121 +186,105 @@
 
 .featured {
     display: grid;
-    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-    overflow: hidden;
-    border-radius: 24px;
-    background: $lilac;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px;
 
+    @include mobile {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+    }
+}
+
+.featured-game {
+    gap: 18px;
+    padding: 16px;
+    border-radius: 28px;
+
+    // Gentler than on the small cards: the same angle swings a wide card's corners further.
     &:hover {
-        text-decoration: none;
-
-        h3 {
-            text-decoration: underline;
-        }
+        transform: rotate(-1deg) translateY(-4px);
     }
 
     video,
     img {
         display: block;
         width: 100%;
-        aspect-ratio: 16 / 10;
+        aspect-ratio: 3 / 2;
         object-fit: cover;
+        border-radius: 14px;
         background: $video-bg;
     }
 
-    @include mobile {
-        display: flex;
-        flex-direction: column;
-        border-radius: 20px;
+    .card-body {
+        gap: 8px;
+        padding: 4px 14px 16px;
     }
-}
-
-.featured-body {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 24px;
-    padding: 56px;
-
-    @include mobile {
-        gap: 14px;
-        padding: 24px;
-    }
-}
-
-.badges {
-    display: flex;
-    gap: 8px;
-}
-
-.badge {
-    padding: 6px 12px;
-    border-radius: 999px;
-    font-size: 14px;
-    font-weight: 700;
-
-    @include mobile {
-        padding: 5px 10px;
-        font-size: 13px;
-    }
-}
-
-.badge-new {
-    background: $lemon;
-}
-
-.badge-outline {
-    padding-block: 5px;
-    border: 1.5px solid $ink;
-    font-weight: 600;
-
-    @include mobile {
-        padding-block: 4px;
-    }
-}
-
-.featured-text {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
 
     h3 {
-        margin: 0;
-        font-size: 56px;
+        font-size: 38px;
         font-weight: 800;
         letter-spacing: -.03em;
-        line-height: 1;
+        line-height: 1.05;
     }
 
     p {
-        margin: 0;
-        font-size: 20px;
+        font-size: 18px;
         line-height: 1.4;
     }
 
+    .year {
+        font-family: $font-mono;
+        font-size: 14px;
+    }
+
     @include mobile {
-        gap: 14px;
+        gap: 10px;
+        padding: 10px;
+        border-radius: 20px;
+
+        video,
+        img {
+            border-radius: 12px;
+        }
+
+        .card-body {
+            gap: 5px;
+            padding: 4px 8px 12px;
+        }
 
         h3 {
-            font-size: 34px;
+            font-size: 28px;
         }
 
         p {
             font-size: 16px;
         }
+
+        .year {
+            font-size: 12px;
+        }
     }
 }
 
-.play {
-    display: flex;
-    align-items: center;
-    gap: 8px;
+.featured-media {
+    position: relative;
+}
+
+.badge-new {
+    position: absolute;
+    left: 14px;
+    bottom: 14px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: $lemon;
+    font-size: 14px;
     font-weight: 700;
-    font-size: 17px;
 
     @include mobile {
-        gap: 6px;
-        font-size: 16px;
+        left: 10px;
+        bottom: 10px;
+        padding: 5px 10px;
+        font-size: 13px;
     }
 }
 

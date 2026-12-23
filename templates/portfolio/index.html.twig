@@ -77,7 +77,7 @@
             {% if featured %}
                 <ul class="featured">
                     {% for game in featured %}
-                        <li>
+                        <li style="--format: {{ game.format }}">
                             <a class="card featured-game" href="{{ game.url }}" target="_blank" rel="noopener">
                                 <div class="featured-media">
                                     {% if game.video %}
@@ -88,11 +88,9 @@
                                     <span class="badge-new">{{ 'games.new'|trans }}</span>
                                 </div>
                                 <div class="card-body">
-                                    <div class="game-head">
-                                        <h3>{{ game.title }}</h3>
-                                        <span class="year">{{ game.date|date('Y') }}</span>
-                                    </div>
+                                    <h3 class="sr-only">{{ game.title }}</h3>
                                     <p>{{ game.getDescription(locale) }}</p>
+                                    <span class="year">{{ game.date|date('Y') }}</span>
                                 </div>
                             </a>
                         </li>

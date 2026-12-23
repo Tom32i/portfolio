@@ -184,20 +184,32 @@
     background: $mint;
 }
 
+// Each video keeps its own format (--format). The cards share the row's width in proportion to it,
+// on top of their side paddings, so the videos come out at the same height.
+$featured-padding: 16px;
+
 .featured {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    display: flex;
     gap: 32px;
 
+    > li {
+        flex: calc(var(--format)) 1 #{2 * $featured-padding};
+        min-width: 0;
+    }
+
     @include mobile {
-        grid-template-columns: minmax(0, 1fr);
+        flex-direction: column;
         gap: 14px;
+
+        > li {
+            flex: none;
+        }
     }
 }
 
 .featured-game {
     gap: 18px;
-    padding: 16px;
+    padding: $featured-padding;
     border-radius: 28px;
 
     // Gentler than on the small cards: the same angle swings a wide card's corners further.
@@ -209,22 +221,18 @@
     img {
         display: block;
         width: 100%;
-        aspect-ratio: 3 / 2;
+        aspect-ratio: var(--format);
         object-fit: cover;
         border-radius: 14px;
         background: $video-bg;
     }
 
     .card-body {
-        gap: 8px;
-        padding: 4px 14px 16px;
-    }
-
-    h3 {
-        font-size: 38px;
-        font-weight: 800;
-        letter-spacing: -.03em;
-        line-height: 1.05;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 16px;
+        padding: 0 14px 14px;
     }
 
     p {
@@ -248,12 +256,7 @@
         }
 
         .card-body {
-            gap: 5px;
-            padding: 4px 8px 12px;
-        }
-
-        h3 {
-            font-size: 28px;
+            padding: 2px 8px 10px;
         }
 
         p {
@@ -272,8 +275,8 @@
 
 .badge-new {
     position: absolute;
-    left: 14px;
-    bottom: 14px;
+    top: 14px;
+    right: 14px;
     padding: 6px 12px;
     border-radius: 999px;
     background: $lemon;
@@ -281,8 +284,8 @@
     font-weight: 700;
 
     @include mobile {
-        left: 10px;
-        bottom: 10px;
+        top: 10px;
+        right: 10px;
         padding: 5px 10px;
         font-size: 13px;
     }

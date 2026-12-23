@@ -6,7 +6,7 @@
 {#- The page is per language; the site and its author are one entity, at the French (default) URL. -#}
 {% set page = url(home) %}
 {% set site = url('portfolio') %}
-{% set game_nodes = (featured ? [featured] : [])|merge(games)|map(game => {
+{% set game_nodes = featured|merge(games)|map(game => {
     '@type': 'Game',
     '@id': page ~ '#game-' ~ game.slug,
     name: game.title,

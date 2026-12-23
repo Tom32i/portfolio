@@ -184,32 +184,20 @@
     background: $mint;
 }
 
-// Each video keeps its own format (--format). The cards share the row's width in proportion to it,
-// on top of their side paddings, so the videos come out at the same height.
-$featured-padding: 16px;
-
 .featured {
-    display: flex;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 32px;
 
-    > li {
-        flex: calc(var(--format)) 1 #{2 * $featured-padding};
-        min-width: 0;
-    }
-
     @include mobile {
-        flex-direction: column;
+        grid-template-columns: minmax(0, 1fr);
         gap: 14px;
-
-        > li {
-            flex: none;
-        }
     }
 }
 
 .featured-game {
     gap: 18px;
-    padding: $featured-padding;
+    padding: 16px;
     border-radius: 28px;
 
     // Lifted without the small cards' tilt, which doesn't suit a wide card.
@@ -221,7 +209,7 @@ $featured-padding: 16px;
     img {
         display: block;
         width: 100%;
-        aspect-ratio: var(--format);
+        aspect-ratio: 16 / 9; // The videos' format
         object-fit: cover;
         border-radius: 14px;
         background: $video-bg;

@@ -15,8 +15,6 @@ class Game
     public \DateTimeImmutable $lastModified;
     public string $image;
     public ?string $video = null;
-    /** Width / height of the video, as a CSS ratio: the featured card takes that format */
-    public string $format = '16 / 9';
     public bool $featured = false;
     public int $priority;
 

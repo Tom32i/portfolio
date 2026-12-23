@@ -77,7 +77,7 @@
             {% if featured %}
                 <ul class="featured">
                     {% for game in featured %}
-                        <li style="--format: {{ game.format }}">
+                        <li>
                             <a class="card featured-game" href="{{ game.url }}" target="_blank" rel="noopener">
                                 <div class="featured-media">
                                     {% if game.video %}
